@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#12142a">
+<title>Alas Fiesta · Control</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛩️</text></svg>">
+<link rel="stylesheet" href="css/control.css">
+</head>
+<body>
+<section id="join" class="screen">
+  <h1 class="logo">ALAS <span>FIESTA</span></h1>
+  <p>Tu teléfono es el mando del avión</p>
+  <label>Tu nombre<input id="name" maxlength="12" autocomplete="off" placeholder="Piloto"></label>
+  <label>Código de sala<input id="room" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD"></label>
+  <button id="joinbtn" class="big">Unirme</button>
+  <div id="joinstatus" class="status"></div>
+</section>
+
+<section id="wait" class="screen hidden">
+  <div id="me" class="me"></div>
+  <div class="planepick">
+    <button id="pprev">◀</button>
+    <div class="pinfo">
+      <div id="pname" class="pname">…</div>
+      <div id="pdesc" class="pdesc"></div>
+      <div id="pbars" class="pbars"></div>
+    </div>
+    <button id="pnext">▶</button>
+  </div>
+  <div id="plist" class="plist"></div>
+  <div id="leaderbox" class="hidden">
+    <div class="trackpick"><span>Modo</span><button id="modebtn" class="pick">…</button></div>
+    <div class="trackpick"><span>Escenario</span><div class="row2"><button id="mprev">◀</button><b id="mname">…</b><button id="mnext">▶</button></div></div>
+    <div class="trackpick"><span id="tlabel">Meta</span><button id="targetbtn" class="pick">…</button></div>
+    <button id="startbtn" class="big">¡Despegar!</button>
+  </div>
+  <div id="waitmsg" class="status">Esperando a que el jugador 1 inicie…<br><b id="waitinfo"></b></div>
+  <div class="status small">Gira el teléfono en horizontal para volar.</div>
+</section>
+
+<section id="pad" class="hidden">
+  <div class="topbar">
+    <span id="hudpos" class="pos">–</span>
+    <span id="hudinfo"></span>
+    <span id="hudmsg"></span>
+    <span class="meters"><span class="meter hp" id="hpm"><i></i></span><span class="meter tb"><i id="tbm"></i></span></span>
+    <button id="settingsbtn" class="gear">⚙</button>
+  </div>
+  <div class="controls">
+    <div class="left">
+      <div class="stickzone" id="stickzone">
+        <div class="stickhint">Desliza el dedo aquí para volar<br><small>↑ subir · ↓ bajar · ← → girar</small></div>
+        <div class="stickbase hidden" id="stickbase"><div class="knob" id="knob"></div></div>
+      </div>
+      <div class="tiltbox hidden" id="tiltbox"><div class="plane" id="tiltplane">✈️</div><div>Inclina el teléfono para volar</div><button id="calib" class="ghost small-btn">Centrar</button></div>
+    </div>
+    <div class="right">
+      <div class="col combat-only">
+        <div class="btn fire" data-k="fire">🎯<small>DISPARAR</small></div>
+      </div>
+      <div class="col">
+        <div class="btn missile combat-only" data-k="missile" id="misbtn">🚀<small id="miscount">MISIL ×3</small></div>
+        <div class="btn turbo" data-k="turbo">⚡<small>TURBO</small></div>
+        <div class="btn brake" data-k="brake">FRENO</div>
+      </div>
+    </div>
+  </div>
+  <div id="dead" class="deadmsg hidden">💥 ¡Te derribaron! Vuelves en un momento…</div>
+  <div id="settings" class="settings hidden">
+    <h3>Ajustes</h3>
+    <label><input type="checkbox" id="opt-tilt"> Volar inclinando el teléfono</label>
+    <label><input type="checkbox" id="opt-invert"> Invertir arriba/abajo (como piloto de verdad)</label>
+    <label><input type="checkbox" id="opt-vib" checked> Vibración</label>
+    <button id="closesettings" class="big">Listo</button>
+  </div>
+  <div id="rotate" class="rotate">↻ Gira el teléfono en horizontal</div>
+</section>
+
+<section id="res" class="screen hidden">
+  <h2 id="resplace">🏁</h2>
+  <ol id="reslist" class="reslist"></ol>
+  <div id="resleader" class="hidden">
+    <button id="againbtn" class="big">Revancha</button>
+    <button id="lobbybtn" class="ghost">Volver a la sala</button>
+  </div>
+  <div id="reswait" class="status">El jugador 1 decide la revancha…</div>
+</section>
+
+<div id="conn" class="conn hidden">Reconectando…</div>
+
+<script src="lib/peerjs.min.js"></script>
+<script type="module" src="js/controller.js"></script>
+</body>
+</html>
