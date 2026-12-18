@@ -1,5 +1,7 @@
 # ✈️ Alas Fiesta
 
+https://gab20031995.github.io/alas-fiesta/
+
 Juego de aviones en 3D para jugar en grupo: la **pantalla grande** (TV, proyector o laptop) muestra la partida y cada jugador usa **su teléfono como mando**. Hasta **4 jugadores** en pantalla dividida. Todo corre en el navegador, sin instalar nada.
 
 ## Modos de juego
